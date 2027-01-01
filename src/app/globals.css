@@ -124,3 +124,58 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes ambient-glow-drift {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate3d(0, -1.5%, 0) scale(1.04);
+  }
+}
+
+.logbook-ambient-glow {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 42%,
+    rgba(183, 154, 112, 0.16) 0%,
+    rgba(71, 58, 50, 0.12) 45%,
+    transparent 78%
+  );
+  animation: ambient-glow-drift var(--duration-ambient) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.logbook-vignette {
+  background: radial-gradient(
+    circle at 50% 45%,
+    transparent 35%,
+    rgba(12, 13, 14, 0.55) 80%,
+    rgba(10, 11, 12, 0.82) 100%
+  );
+}
+
+.logbook-grain {
+  background-image: radial-gradient(
+    rgba(239, 230, 215, 0.18) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 3px 3px;
+  opacity: 0.04;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logbook-ambient-glow {
+    animation: none;
+    opacity: 0.65;
+  }
+
+  [data-logbook-theme] *,
+  [data-logbook-theme] *::before,
+  [data-logbook-theme] *::after {
+    transition-duration: 120ms !important;
+    animation-duration: 1ms !important;
+  }
+}
