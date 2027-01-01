@@ -1,15 +1,115 @@
 @import "tailwindcss";
 
 :root {
+  /* Starter defaults (preserved for initial homepage) */
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Midnight & Petals — Provisional Palette */
+  --palette-midnight: #191b1c;
+  --palette-walnut: #473a32;
+  --palette-walnut-deep: #2a221d;
+  --palette-walnut-muted: #6e5e53;
+  --palette-antique-gold: #b79a70;
+  --palette-ivory: #efe6d7;
+  --palette-dusty-rose: #d5b4ac;
+
+  /* Semantic Surface & Ink Tokens */
+  --bg-stage: var(--palette-midnight);
+  --bg-cover: var(--palette-walnut);
+  --bg-page: var(--palette-ivory);
+  --text-on-dark: var(--palette-ivory);
+  --text-on-page: var(--palette-walnut-deep);
+  --text-muted: var(--palette-walnut-muted);
+  --border-subtle: rgba(71, 58, 50, 0.22);
+  --accent-primary: var(--palette-antique-gold);
+  --accent-secondary: var(--palette-dusty-rose);
+
+  /* Active scoped mode defaults (petals-safe baseline) */
+  --surface-active: var(--bg-page);
+  --text-primary: var(--text-on-page);
+  --text-secondary: var(--text-muted);
+  --border-active: var(--border-subtle);
+  --accent-active: var(--accent-primary);
+
+  /* Typography Role Tokens */
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: var(--font-geist-sans), system-ui, sans-serif;
+  --font-caption: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Shadow & Radius Tokens */
+  --shadow-book: 0 24px 60px rgba(25, 27, 28, 0.55);
+  --shadow-spine: inset 0 0 28px rgba(71, 58, 50, 0.16);
+  --shadow-polaroid: 0 6px 18px rgba(25, 27, 28, 0.14);
+  --radius-cover-outer: 1rem;
+  --radius-cover-spine: 0.25rem;
+  --radius-polaroid: 0.25rem;
+  --radius-control: 9999px;
+
+  /* Canonical Motion Tokens (Provisional) */
+  --duration-micro: 200ms;
+  --duration-mobile-page: 320ms;
+  --duration-desktop-page: 650ms;
+  --duration-entrance: 800ms;
+  --duration-book-open: 850ms;
+  --duration-ambient: 9s;
+  --ease-soft-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slide: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-paper-arc: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-cover-open: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Scoped Visual Modes — can coexist on the same page */
+[data-logbook-mode="midnight"] {
+  --surface-active: var(--bg-stage);
+  --text-primary: var(--text-on-dark);
+  --text-secondary: rgba(239, 230, 215, 0.72);
+  --border-active: rgba(183, 154, 112, 0.32);
+  --accent-active: var(--accent-primary);
+}
+
+[data-logbook-mode="petals"] {
+  --surface-active: var(--bg-page);
+  --text-primary: var(--text-on-page);
+  --text-secondary: var(--text-muted);
+  --border-active: var(--border-subtle);
+  --accent-active: var(--accent-secondary);
 }
 
 @theme inline {
+  /* Starter Tailwind v4 mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Midnight & Petals Semantic Tailwind v4 Tokens */
+  --color-stage: var(--bg-stage);
+  --color-cover: var(--bg-cover);
+  --color-page: var(--bg-page);
+  --color-ink-dark: var(--text-on-dark);
+  --color-ink-page: var(--text-on-page);
+  --color-ink-muted: var(--text-muted);
+  --color-accent-gold: var(--accent-primary);
+  --color-accent-rose: var(--accent-secondary);
+  --color-surface-active: var(--surface-active);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-active: var(--border-active);
+  --color-accent-active: var(--accent-active);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-caption: var(--font-caption);
+
+  --shadow-book: var(--shadow-book);
+  --shadow-spine: var(--shadow-spine);
+  --shadow-polaroid: var(--shadow-polaroid);
+
+  --radius-cover-outer: var(--radius-cover-outer);
+  --radius-cover-spine: var(--radius-cover-spine);
+  --radius-polaroid: var(--radius-polaroid);
+  --radius-control: var(--radius-control);
 }
 
 @media (prefers-color-scheme: dark) {
